@@ -168,7 +168,7 @@ class _CardFace extends StatelessWidget {
 
     return Container(
       height: 64,
-      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xsPlus, AppSpacing.lg, 0),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
       alignment: Alignment.topLeft,
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -223,7 +223,7 @@ class _HeroAction extends StatelessWidget {
           backgroundColor: color,
           foregroundColor: context.palette.hero,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
       );
     }
@@ -252,7 +252,7 @@ class _Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(AppRadius.pill),

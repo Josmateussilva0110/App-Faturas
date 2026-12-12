@@ -105,7 +105,7 @@ class HomeScreen extends StatelessWidget {
                 PurchaseListCard(
                   title: 'Compras ativas',
                   entries: entries,
-                  emptyMessage: 'Nenhuma compra ativa este mês.',
+                  emptyMessage: 'Nenhuma compra ativa este mês',
                   cardName: appState.cardName,
                   cardHue: appState.cardHue,
                   onTap: (purchase) => showEditPurchaseDialog(context, purchase),
@@ -128,9 +128,9 @@ class HomeScreen extends StatelessWidget {
       onSave: (limit) async {
         try {
           await context.read<AppState>().setSpendingLimit(limit);
-          AppToast.success(limit == null ? 'Meta de gastos removida.' : 'Meta de gastos definida.');
+          AppToast.success(limit == null ? 'Meta de gastos removida' : 'Meta de gastos definida');
         } catch (_) {
-          AppToast.error('Não foi possível salvar a meta.');
+          AppToast.error('Não foi possível salvar a meta');
         }
       },
     );

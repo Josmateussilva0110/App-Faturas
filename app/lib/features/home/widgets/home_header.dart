@@ -5,7 +5,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../widgets/avatar_circle.dart';
 
-/// Saudação no topo da Home: avatar, a data de hoje e o primeiro nome.
+/// Topo da Home: avatar, o primeiro nome e a data de hoje como título.
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, required this.name, required this.today});
 
@@ -24,10 +24,15 @@ class HomeHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(formatDayLabel(today), style: context.text.caption),
-              const SizedBox(height: AppSpacing.xxs),
+              // O título é a data, não uma saudação: diz em que dia o total
+              // abaixo foi calculado. O nome fica na linha menor, só para a
+              // conta ser reconhecível.
+              if (firstName.isNotEmpty) ...[
+                Text(firstName, overflow: TextOverflow.ellipsis, style: context.text.caption),
+                const SizedBox(height: AppSpacing.xxs),
+              ],
               Text(
-                firstName.isEmpty ? 'Olá!' : 'Olá, $firstName',
+                formatDayLabel(today),
                 overflow: TextOverflow.ellipsis,
                 style: context.text.label.copyWith(fontSize: 17),
               ),

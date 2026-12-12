@@ -17,7 +17,7 @@ class SplitBar extends StatelessWidget {
     required this.shares,
     required this.total,
     this.fullLegend = false,
-    this.emptyMessage = 'Nada lançado neste mês.',
+    this.emptyMessage = 'Nada lançado neste mês',
   });
 
   final List<ShareSlice> shares;
@@ -57,7 +57,7 @@ class SplitBar extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.smPlus),
+        const SizedBox(height: AppSpacing.md),
         if (fullLegend)
           Wrap(
             spacing: AppSpacing.lg,
@@ -102,7 +102,7 @@ class _LegendItem extends StatelessWidget {
             shape: BoxShape.circle,
           ),
         ),
-        const SizedBox(width: AppSpacing.xsPlus),
+        const SizedBox(width: AppSpacing.sm),
         if (expand) Expanded(child: label) else label,
       ],
     );

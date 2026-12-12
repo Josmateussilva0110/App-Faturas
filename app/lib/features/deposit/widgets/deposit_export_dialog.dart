@@ -100,7 +100,7 @@ class _DepositExportDialogState extends State<_DepositExportDialog> {
   Future<void> _copyToSpreadsheet() async {
     await Clipboard.setData(ClipboardData(text: _buildTsv()));
     if (mounted) Navigator.of(context).pop();
-    AppToast.success('Copiado! Cole numa planilha (Excel, Sheets...).');
+    AppToast.success('Copiado, é só colar numa planilha');
   }
 
   Future<void> _shareAsImage() async {
@@ -121,7 +121,7 @@ class _DepositExportDialogState extends State<_DepositExportDialog> {
         ),
       );
     } catch (_) {
-      AppToast.error('Não foi possível gerar a imagem.');
+      AppToast.error('Não foi possível gerar a imagem');
     } finally {
       if (mounted) setState(() => _sharing = false);
     }
@@ -237,7 +237,7 @@ class _ReceiptCard extends StatelessWidget {
             shares: salarySplit(card: ownTotal, expenses: totalExpenses, savings: guardar),
             total: totalSalaries,
             fullLegend: true,
-            emptyMessage: 'Sem salário lançado.',
+            emptyMessage: 'Sem salário lançado',
           ),
           const SizedBox(height: AppSpacing.lg),
           _Section(title: 'Salários', total: formatMoney(totalSalaries), totalColor: income),
@@ -254,7 +254,7 @@ class _ReceiptCard extends StatelessWidget {
             children: [
               Icon(Icons.account_balance_wallet_outlined, size: 14, color: scheme.onSurfaceVariant),
               const SizedBox(width: AppSpacing.xs),
-              Text('Faturas', style: context.text.caption.copyWith(fontWeight: FontWeight.w700)),
+              Text('Faturas', style: context.text.caption.copyWith(fontWeight: FontWeight.w600)),
             ],
           ),
         ],
@@ -363,11 +363,11 @@ class _Line extends StatelessWidget {
     final style = context.text.field.copyWith(fontSize: 13, color: color ?? muted);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         children: [
           Expanded(child: Text(label, overflow: TextOverflow.ellipsis, maxLines: 1, style: style)),
-          const SizedBox(width: AppSpacing.smPlus),
+          const SizedBox(width: AppSpacing.md),
           Text(value, style: style.copyWith(fontWeight: FontWeight.w600)),
         ],
       ),

@@ -55,7 +55,9 @@ class InstallmentPicker extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Wrap(
           alignment: WrapAlignment.center,
-          spacing: AppSpacing.xsPlus,
+          // Sem espaçamento: cada chip já ocupa 48px de alvo com o visual
+          // menor por dentro, e esse vão basta. Com espaço a mais os seis
+          // quebravam em duas linhas num celular comum.
           children: [
             for (final preset in presets)
               ChoiceChip(

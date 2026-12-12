@@ -41,9 +41,9 @@ class AddPurchaseScreen extends StatelessWidget {
                       startAbs: currentAbsoluteMonth() + values.startOffset,
                     ));
                 if (context.mounted) Navigator.of(context).pop();
-                AppToast.success('Compra "${values.name}" adicionada.');
+                AppToast.success('Compra "${values.name}" adicionada');
               } catch (_) {
-                AppToast.error('Não foi possível salvar a compra.');
+                AppToast.error('Não foi possível salvar a compra');
               }
             },
           ),

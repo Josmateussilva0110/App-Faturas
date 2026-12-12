@@ -48,8 +48,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // Mercado Pago confere; o Nubank é o que falta lançar.
-    expect(find.text('Faltam R\$ 49,55 em compras para lançar no app.'), findsOneWidget);
-    expect(find.text('Bateu exatamente com a fatura.'), findsNothing);
+    expect(find.text('Faltam R\$ 49,55 em compras para lançar no app'), findsOneWidget);
+    expect(find.text('Bateu exatamente com a fatura'), findsNothing);
   });
 
   testWidgets('tocar num cartão guardado troca o detalhe', (tester) async {
@@ -57,10 +57,10 @@ void main() {
     await tester.pumpAndSettle();
 
     await _tapCard(tester, 'Mercado Pago');
-    expect(find.text('Bateu exatamente com a fatura.'), findsOneWidget);
+    expect(find.text('Bateu exatamente com a fatura'), findsOneWidget);
 
     await _tapCard(tester, 'Itaú');
-    expect(find.text('Toque para informar o valor da fatura e conferir.'), findsOneWidget);
+    expect(find.text('Toque para informar o valor da fatura e conferir'), findsOneWidget);
   });
 
   testWidgets('o toque no detalhe devolve o cartão aberto', (tester) async {
@@ -68,7 +68,7 @@ void main() {
     await _pump(tester, checks, onTap: (check) => tapped = check);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Faltam R\$ 49,55 em compras para lançar no app.'));
+    await tester.tap(find.text('Faltam R\$ 49,55 em compras para lançar no app'));
     expect(tapped?.card.id, 'c2');
   });
 

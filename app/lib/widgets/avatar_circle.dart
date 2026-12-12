@@ -42,7 +42,7 @@ class AvatarCircle extends StatelessWidget {
             label.isEmpty ? '?' : label.substring(0, 1).toUpperCase(),
             style: TextStyle(
               color: AppColors.avatarForeground,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               fontSize: size * 0.4,
             ),
           ),

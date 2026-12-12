@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
 
+import '../theme/app_motion.dart';
 import '../theme/app_colors.dart';
 
 /// Global success/error/warning toast, floating at the **top** of the
@@ -84,9 +85,9 @@ class _ToastBanner extends StatefulWidget {
 }
 
 class _ToastBannerState extends State<_ToastBanner> with SingleTickerProviderStateMixin {
-  late final _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 220));
+  late final _controller = AnimationController(vsync: this, duration: AppMotion.medium);
   late final _offset = Tween<Offset>(begin: const Offset(0, -1), end: Offset.zero)
-      .animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+      .animate(CurvedAnimation(parent: _controller, curve: AppMotion.curve));
 
   @override
   void initState() {
@@ -135,7 +136,7 @@ class _ToastBannerState extends State<_ToastBanner> with SingleTickerProviderSta
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.mdPlus,
+                      vertical: AppSpacing.md,
                     ),
                     decoration: BoxDecoration(
                       color: widget.background,

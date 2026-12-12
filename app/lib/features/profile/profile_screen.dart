@@ -75,14 +75,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Row(
                 children: [
                   AvatarCircle(label: appState.currentUser.name, size: 56),
-                  const SizedBox(width: AppSpacing.mdPlus),
+                  const SizedBox(width: AppSpacing.md),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         appState.currentUser.name,
-                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
                       ),
                       // When the account has no username the name already *is*
                       // the email — no point printing it twice.
@@ -99,7 +99,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SectionLabel('Aparência', icon: Icons.palette_outlined, iconColor: scheme.primary),
+                  SectionLabel('Aparência', icon: Icons.palette_outlined),
                   const SizedBox(height: AppSpacing.md),
                   SegmentedChoice<ThemeMode>(
                     value: appState.themeMode,
@@ -127,7 +127,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SectionLabel('Segurança', icon: Icons.lock_outline, iconColor: scheme.primary),
+                  SectionLabel('Segurança', icon: Icons.lock_outline),
                   const SizedBox(height: AppSpacing.sm),
                   InkWell(
                     onTap: () => Navigator.of(context).push(

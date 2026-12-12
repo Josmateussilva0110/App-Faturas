@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/formatters.dart';
@@ -179,7 +178,6 @@ class _PurchaseFormFieldsState extends State<PurchaseFormFields> {
               SectionLabel(
                 'Pagamento',
                 icon: Icons.credit_card_outlined,
-                iconColor: palette.iconTint(AppColors.hueCards),
               ),
               const SizedBox(height: AppSpacing.sm),
               CardChoiceChips(

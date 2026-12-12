@@ -96,7 +96,7 @@ class StatementCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(style.icon, size: 13, color: style.color),
-              const SizedBox(width: AppSpacing.xsPlus),
+              const SizedBox(width: AppSpacing.sm),
               Expanded(child: Text(style.hint(check), style: context.text.field)),
             ],
           ),
@@ -152,13 +152,13 @@ class StatementStyle {
           label: 'Confere',
           hint: (check) {
             final diff = check.difference ?? 0;
-            if (diff.abs() < 0.005) return 'Bateu exatamente com a fatura.';
+            if (diff.abs() < 0.005) return 'Bateu exatamente com a fatura';
             return 'Dentro da tolerância de ${formatMoney(kStatementTolerance)}';
           },
           detail: (check) {
             final diff = check.difference ?? 0;
             if (diff.abs() < 0.005) return null;
-            return 'Diferença causada pelo arredondamento do banco.';
+            return 'Diferença causada pelo arredondamento do banco';
           },
         );
       case StatementStatus.missing:
@@ -167,7 +167,7 @@ class StatementStyle {
           color: palette.iconTint(AppColors.hueWarning),
           label: 'Falta lançar',
           hint: (check) =>
-              'Faltam ${formatMoney(check.difference!.abs())} em compras para lançar no app.',
+              'Faltam ${formatMoney(check.difference!.abs())} em compras para lançar no app',
           detail: (_) => null,
         );
       case StatementStatus.extra:
@@ -175,15 +175,15 @@ class StatementStyle {
           icon: Icons.info_outline,
           color: scheme.primary,
           label: 'Registrado a mais',
-          hint: (check) => '${formatMoney(check.difference!.abs())} a mais que a fatura.',
-          detail: (_) => 'Ela pode não ter fechado, ou há compra repetida.',
+          hint: (check) => '${formatMoney(check.difference!.abs())} a mais que a fatura',
+          detail: (_) => 'Ela pode não ter fechado, ou há compra repetida',
         );
       case StatementStatus.unset:
         return StatementStyle(
           icon: Icons.receipt_long_outlined,
           color: scheme.onSurfaceVariant,
           label: 'Informar fatura',
-          hint: (check) => 'Toque para informar o valor da fatura e conferir.',
+          hint: (check) => 'Toque para informar o valor da fatura e conferir',
           detail: (_) => null,
         );
     }
@@ -200,7 +200,7 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smPlus, vertical: AppSpacing.xs),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: dark ? 0.22 : 0.12),
         borderRadius: BorderRadius.circular(AppRadius.pill),

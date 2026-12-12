@@ -55,19 +55,19 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   /// Espelha as regras do `passwordField` do backend, para o usuário saber o
   /// que falta antes de gastar uma ida ao servidor.
   static String? _passwordRuleError(String value) {
-    if (value.length < 8) return 'Use ao menos 8 caracteres.';
-    if (!value.contains(RegExp(r'[A-Z]'))) return 'Inclua ao menos uma letra maiúscula.';
-    if (!value.contains(RegExp(r'[0-9]'))) return 'Inclua ao menos um número.';
-    if (!value.contains(RegExp(r'[^A-Za-z0-9]'))) return 'Inclua ao menos um caractere especial.';
+    if (value.length < 8) return 'Use ao menos 8 caracteres';
+    if (!value.contains(RegExp(r'[A-Z]'))) return 'Inclua ao menos uma letra maiúscula';
+    if (!value.contains(RegExp(r'[0-9]'))) return 'Inclua ao menos um número';
+    if (!value.contains(RegExp(r'[^A-Za-z0-9]'))) return 'Inclua ao menos um caractere especial';
     return null;
   }
 
   bool _validate() {
     final next = _next.text;
     setState(() {
-      _currentError = !widget.forced && _current.text.isEmpty ? 'Informe a senha atual.' : null;
+      _currentError = !widget.forced && _current.text.isEmpty ? 'Informe a senha atual' : null;
       _nextError = _passwordRuleError(next);
-      _confirmError = _confirm.text != next ? 'As senhas não coincidem.' : null;
+      _confirmError = _confirm.text != next ? 'As senhas não coincidem' : null;
     });
     return _currentError == null && _nextError == null && _confirmError == null;
   }
@@ -90,7 +90,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       return;
     }
 
-    AppToast.success('Senha alterada.');
+    AppToast.success('Senha alterada');
 
     if (widget.forced) {
       // O backend já baixou a flag; refletir no estado troca esta tela pelo
@@ -157,7 +157,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     SectionLabel(
                       'Nova senha',
                       icon: Icons.lock_outline,
-                      iconColor: scheme.primary,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     if (!widget.forced) ...[
@@ -208,7 +207,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     const SizedBox(height: AppSpacing.md),
                     Text(
                       'Mínimo de 8 caracteres, com uma letra maiúscula, um número e um '
-                      'caractere especial.',
+                      'caractere especial',
                       style: context.text.caption,
                     ),
                   ],

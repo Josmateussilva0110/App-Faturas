@@ -35,7 +35,7 @@ class CardsScreen extends StatelessWidget {
             // O AppState já avisou o usuário se falhou; só o sucesso é nosso
             // para anunciar.
             final added = await context.read<AppState>().addCard(draft.name, draft.hue);
-            if (added) AppToast.success('Cartão "${draft.name}" adicionado.');
+            if (added) AppToast.success('Cartão "${draft.name}" adicionado');
           },
           heroTag: 'fab-card',
           tooltip: 'Novo cartão',
@@ -61,7 +61,7 @@ class CardsScreen extends StatelessWidget {
                 GroupedListCard(
                   title: 'Meus cartões',
                   empty: const EmptyState(
-                    message: 'Nenhum cartão cadastrado.',
+                    message: 'Nenhum cartão cadastrado',
                     icon: Icons.credit_card_outlined,
                   ),
                   children: [
@@ -88,7 +88,7 @@ class CardsScreen extends StatelessWidget {
         if (draft == null || !context.mounted) return;
 
         final saved = await context.read<AppState>().updateCard(card.id, draft.name, draft.hue);
-        if (saved) AppToast.success('Cartão atualizado.');
+        if (saved) AppToast.success('Cartão atualizado');
       },
       onDelete: () async {
         final hasPurchases = appState.purchases.any((p) => p.cardId == card.id);
@@ -96,9 +96,9 @@ class CardsScreen extends StatelessWidget {
         if (!deleted) return;
 
         if (hasPurchases) {
-          AppToast.warning('Cartão excluído — algumas compras ficaram sem cartão vinculado.');
+          AppToast.warning('Cartão excluído — algumas compras ficaram sem cartão vinculado');
         } else {
-          AppToast.success('Cartão excluído.');
+          AppToast.success('Cartão excluído');
         }
       },
     );

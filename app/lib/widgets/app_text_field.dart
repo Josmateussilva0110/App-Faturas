@@ -79,7 +79,7 @@ class AppTextField extends StatelessWidget {
           children: [
             if (icon != null) ...[
               Icon(icon, size: 14, color: labelColor),
-              const SizedBox(width: AppSpacing.xsPlus),
+              const SizedBox(width: AppSpacing.sm),
             ],
             Flexible(
               child: Text(
@@ -91,7 +91,7 @@ class AppTextField extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.xsPlus),
+        const SizedBox(height: AppSpacing.sm),
         TextField(
           controller: controller,
           keyboardType: keyboardType,

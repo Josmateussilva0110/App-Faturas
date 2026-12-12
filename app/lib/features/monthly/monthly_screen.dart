@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/toast/app_toast.dart';
 import '../../core/utils/formatters.dart';
@@ -50,13 +48,13 @@ class MonthlyScreen extends StatelessWidget {
       final existing = check.statement;
       if (existing == null) return;
       if (await appState.removeStatement(existing.id)) {
-        AppToast.success('Fatura removida.');
+        AppToast.success('Fatura removida');
       }
       return;
     }
 
     if (await appState.saveStatement(check.card.id, monthAbs, amount)) {
-      AppToast.success('Fatura salva.');
+      AppToast.success('Fatura salva');
     }
   }
 
@@ -113,7 +111,6 @@ class MonthlyScreen extends StatelessWidget {
                 SectionLabel(
                   'Conferência da fatura',
                   icon: Icons.fact_check_outlined,
-                  iconColor: context.palette.iconTint(AppColors.hueCards),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 StatementWallet(checks: checks, onTap: (check) => _editStatement(context, check)),
@@ -128,7 +125,7 @@ class MonthlyScreen extends StatelessWidget {
                 PurchaseListCard(
                   title: 'Parcelas do mês',
                   entries: entries,
-                  emptyMessage: 'Nenhuma parcela neste mês.',
+                  emptyMessage: 'Nenhuma parcela neste mês',
                   cardName: appState.cardName,
                   cardHue: appState.cardHue,
                   alwaysShowPerson: true,

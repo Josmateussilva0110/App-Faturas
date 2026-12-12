@@ -52,11 +52,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() {
       _emailError = email.isEmpty
-          ? 'Informe seu email.'
+          ? 'Informe seu email'
           : emailLooksValid
               ? null
-              : 'Email inválido.';
-      _passwordError = password.isEmpty ? 'Informe sua senha.' : null;
+              : 'Email inválido';
+      _passwordError = password.isEmpty ? 'Informe sua senha' : null;
     });
 
     return _emailError == null && _passwordError == null;
@@ -91,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
     await context.read<AppState>().load();
     if (!mounted) return;
 
-    AppToast.success('Bem-vindo de volta!');
+    AppToast.success('Sessão iniciada');
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const AppEntry()),
       (route) => false,
@@ -112,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _requestReset() async {
     final email = _emailController.text.trim();
     if (email.isEmpty) {
-      setState(() => _emailError = 'Informe seu email para recuperar a senha.');
+      setState(() => _emailError = 'Informe seu email para recuperar a senha');
       return;
     }
 
@@ -123,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (response.success) {
       AppToast.success(
-        response.message.isEmpty ? 'Solicitação enviada.' : response.message,
+        response.message.isEmpty ? 'Solicitação enviada' : response.message,
       );
     } else {
       AppToast.error(response.message);
@@ -162,14 +162,15 @@ class _LoginScreenState extends State<LoginScreen> {
               Text(
                 'Bem-vindo de volta',
                 style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 28,
+                  height: 1.2,
+                  fontWeight: FontWeight.w600,
                   color: scheme.onSurface,
                 ),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'Entre para ver a fatura do mês e suas parcelas.',
+                'Entre para ver a fatura do mês e suas parcelas',
                 style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: AppSpacing.xl),

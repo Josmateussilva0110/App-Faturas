@@ -28,7 +28,7 @@ class CardChoiceChips extends StatelessWidget {
     // dizendo o que faltava. É o caminho de todo usuário novo.
     if (cards.isEmpty) {
       return EmptyState(
-        message: 'Cadastre um cartão para lançar a compra nele.',
+        message: 'Cadastre um cartão para lançar a compra nele',
         icon: Icons.credit_card_off_outlined,
         action: FilledButton.icon(
           onPressed: () => Navigator.of(context).push(

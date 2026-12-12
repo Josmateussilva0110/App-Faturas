@@ -54,9 +54,9 @@ class EditPurchaseDialog extends StatelessWidget {
               ),
             );
             if (context.mounted) Navigator.of(context).pop();
-            AppToast.success('Compra atualizada.');
+            AppToast.success('Compra atualizada');
           } catch (_) {
-            AppToast.error('Não foi possível salvar as alterações.');
+            AppToast.error('Não foi possível salvar as alterações');
           }
         },
         trailing: SizedBox(
@@ -72,9 +72,9 @@ class EditPurchaseDialog extends StatelessWidget {
               try {
                 await context.read<AppState>().deletePurchase(purchase.id);
                 if (context.mounted) Navigator.of(context).pop();
-                AppToast.success('Compra excluída.');
+                AppToast.success('Compra excluída');
               } catch (_) {
-                AppToast.error('Não foi possível excluir a compra.');
+                AppToast.error('Não foi possível excluir a compra');
               }
             },
             style: OutlinedButton.styleFrom(foregroundColor: scheme.error),

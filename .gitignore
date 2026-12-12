@@ -16,6 +16,15 @@ Thumbs.db
 
 # Flutter: URL do backend, varia por máquina (veja app/env.example.json)
 app/env.json
+# Config do build de release (--dart-define-from-file=config/api.json)
+app/config/*.json
+!app/config/*.example.json
+
+# Flutter release: símbolos do --split-debug-info e APK/AAB gerados
+symbols/
+*.apk
+*.aab
+*.symbols
 
 # ---- Backend (Node / Express / TypeScript) ----
 **/node_modules/

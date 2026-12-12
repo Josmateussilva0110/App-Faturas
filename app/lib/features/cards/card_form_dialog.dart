@@ -133,6 +133,7 @@ class _Swatch extends StatelessWidget {
         onTap: onTap,
         customBorder: const CircleBorder(),
         child: Padding(
+          // 5 = (44 − 34) / 2: centra a bolinha no alvo de toque.
           padding: const EdgeInsets.all(5),
           child: Container(
             width: 34,
@@ -152,7 +153,7 @@ class _Swatch extends StatelessWidget {
                     'A',
                     style: TextStyle(
                       color: AppColors.avatarForeground,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       fontSize: 13,
                     ),
                   )

@@ -96,7 +96,7 @@ class _ShareBillDialogState extends State<ShareBillDialog> {
               text,
               // Monoespaçada como o bloco ``` do WhatsApp, para a prévia mostrar
               // as colunas alinhadas do jeito que a pessoa vai receber.
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.5),
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12, height: 1.5),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -129,7 +129,7 @@ class _ShareBillDialogState extends State<ShareBillDialog> {
           if (_copied) ...[
             const SizedBox(height: AppSpacing.sm),
             Center(
-              child: Text('Copiado!', style: TextStyle(fontSize: 12, color: scheme.primary)),
+              child: Text('Texto copiado', style: TextStyle(fontSize: 12, color: scheme.primary)),
             ),
           ],
         ],

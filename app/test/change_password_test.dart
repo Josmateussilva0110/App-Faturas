@@ -111,7 +111,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Salvar senha'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Inclua ao menos uma letra maiúscula.'), findsOneWidget);
+    expect(find.text('Inclua ao menos uma letra maiúscula'), findsOneWidget);
     expect(adapter.calls.where(_isPasswordChange), isEmpty);
   });
 
@@ -128,7 +128,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Salvar senha'));
     await tester.pumpAndSettle();
 
-    expect(find.text('As senhas não coincidem.'), findsOneWidget);
+    expect(find.text('As senhas não coincidem'), findsOneWidget);
     expect(adapter.calls.where(_isPasswordChange), isEmpty);
   });
 

@@ -91,12 +91,12 @@ class SpendingGoalBar extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Text(
               '${(progress * 100).round()}%',
-              style: context.text.field.copyWith(color: tone, fontWeight: FontWeight.w700),
+              style: context.text.field.copyWith(color: tone, fontWeight: FontWeight.w600),
             ),
           ],
         ),
         if (label != null) ...[
-          const SizedBox(height: AppSpacing.xsPlus),
+          const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
               Expanded(

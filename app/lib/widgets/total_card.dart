@@ -109,7 +109,7 @@ class TotalCard extends StatelessWidget {
           ),
         ],
         if (meta != null) ...[
-          const SizedBox(height: AppSpacing.xsPlus),
+          const SizedBox(height: AppSpacing.sm),
           _Pill(label: meta!, color: fg),
         ],
       ],
@@ -171,7 +171,7 @@ class _Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(AppRadius.pill),

@@ -80,7 +80,7 @@ class MonthTotalsChart extends StatelessWidget {
                 for (final spot in spots)
                   LineTooltipItem(
                     formatMoney(spot.y),
-                    context.text.caption.copyWith(color: context.palette.onHero, fontWeight: FontWeight.w700),
+                    context.text.caption.copyWith(color: context.palette.onHero, fontWeight: FontWeight.w600),
                   ),
               ],
             ),
