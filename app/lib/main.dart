@@ -26,6 +26,11 @@ Future<void> main() async {
   // é o SafeArea das telas — ver SystemBarsStyle.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
+  // Só retrato: as telas foram pensadas e testadas em pé. O manifest do
+  // Android também trava, para a abertura (antes do Flutter subir) já vir
+  // na vertical; aqui vale para qualquer plataforma.
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
   // Lido antes do runApp de propósito: com a leitura depois, o app abriria no
   // padrão e piscaria para o tema escolhido no primeiro frame.
   final storedTheme = await settingsStorage.readThemeMode();
