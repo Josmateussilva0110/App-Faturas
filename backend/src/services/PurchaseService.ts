@@ -91,13 +91,15 @@ class PurchaseService {
         .single()
 
       if (error || !data) {
-        console.error("[PurchaseService.create]", error)
-
-        // O RLS do cartão faz um card_id de outro usuário parecer inexistente,
-        // e a FK falha. Do ponto de vista do cliente é dado inválido, não 500.
+        // A FK é composta (card_id, user_id) -> cards(id, user_id): cartão
+        // inexistente ou de outro usuário falha igual, e para o cliente as
+        // duas coisas são "cartão não encontrado". É desfecho esperado (404),
+        // não falha, por isso vem antes do log.
         if (isForeignKeyViolation(error)) {
           return failure(PurchaseErrorCode.CARD_NOT_FOUND, "Cartão não encontrado.")
         }
+
+        console.error("[PurchaseService.create]", error)
 
         return failure(PurchaseErrorCode.PURCHASE_CREATE_FAILED, "Não foi possível criar a compra.")
       }
@@ -129,11 +131,12 @@ class PurchaseService {
         .maybeSingle()
 
       if (error) {
-        console.error("[PurchaseService.update]", error)
-
+        // Mesma FK composta do create: cartão de outro usuário cai aqui.
         if (isForeignKeyViolation(error)) {
           return failure(PurchaseErrorCode.CARD_NOT_FOUND, "Cartão não encontrado.")
         }
+
+        console.error("[PurchaseService.update]", error)
 
         return failure(PurchaseErrorCode.PURCHASE_UPDATE_FAILED, "Não foi possível atualizar a compra.")
       }

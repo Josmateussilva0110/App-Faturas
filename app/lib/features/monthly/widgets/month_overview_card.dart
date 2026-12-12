@@ -87,7 +87,7 @@ class _Comparison extends StatelessWidget {
     return Text.rich(
       TextSpan(
         children: [
-          TextSpan(text: '$percent% ', style: TextStyle(color: color, fontWeight: FontWeight.w700)),
+          TextSpan(text: '$percent% ', style: TextStyle(color: color, fontWeight: FontWeight.w600)),
           TextSpan(text: lower ? 'menos que o mês anterior' : 'mais que o mês anterior'),
         ],
       ),

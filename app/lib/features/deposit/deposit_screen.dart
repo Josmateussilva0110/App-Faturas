@@ -164,7 +164,7 @@ class _DepositScreenState extends State<DepositScreen> {
                       shares: salarySplit(card: ownTotal, expenses: appState.totalExpenses, savings: guardar),
                       total: appState.totalSalaries,
                       fullLegend: true,
-                      emptyMessage: 'Lance um salário para ver a divisão.',
+                      emptyMessage: 'Lance um salário para ver a divisão',
                     ),
                     if (appState.totalSalaries > 0) ...[
                       const SizedBox(height: AppSpacing.md),
@@ -180,7 +180,7 @@ class _DepositScreenState extends State<DepositScreen> {
               GroupedListCard(
                 title: 'Salários',
                 trailing: _AddButton(tooltip: 'Adicionar salário', onPressed: _addSalary),
-                empty: const EmptyState(message: 'Nenhum salário lançado.', icon: Icons.payments_outlined),
+                empty: const EmptyState(message: 'Nenhum salário lançado', icon: Icons.payments_outlined),
                 children: [
                   for (final salary in appState.salaries)
                     MoneyListRow(
@@ -197,7 +197,7 @@ class _DepositScreenState extends State<DepositScreen> {
               GroupedListCard(
                 title: 'Despesas fixas',
                 trailing: _AddButton(tooltip: 'Adicionar despesa', onPressed: _addExpense),
-                empty: const EmptyState(message: 'Nenhuma despesa fixa lançada.', icon: Icons.trending_down),
+                empty: const EmptyState(message: 'Nenhuma despesa fixa lançada', icon: Icons.trending_down),
                 children: [
                   for (final row in expenseRows)
                     MoneyListRow(
@@ -232,7 +232,6 @@ class _AddButton extends StatelessWidget {
       onPressed: onPressed,
       tooltip: tooltip,
       icon: const Icon(Icons.add, size: 18),
-      visualDensity: VisualDensity.compact,
     );
   }
 }

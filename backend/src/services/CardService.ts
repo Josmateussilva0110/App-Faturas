@@ -155,8 +155,9 @@ class CardService {
 
       const supabase = createSupabaseClientForUser(accessToken)
 
-      // As compras do cartão sobrevivem: a FK é ON DELETE SET NULL, e o app
-      // mostra "Cartão removido" no lugar do nome.
+      // As compras do cartão sobrevivem: a FK composta (card_id, user_id) é
+      // ON DELETE SET NULL (card_id), e o app mostra "Cartão removido" no
+      // lugar do nome.
       const { data, error } = await supabase
         .from("cards")
         .delete()

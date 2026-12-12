@@ -18,7 +18,7 @@ class GroupedListCard extends StatelessWidget {
   });
 
   /// Recuo das linhas, alinhado com o título.
-  static const rowPadding = EdgeInsets.symmetric(horizontal: AppSpacing.mdPlus, vertical: AppSpacing.smPlus);
+  static const rowPadding = EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md);
 
   final String title;
   final List<Widget> children;
@@ -37,7 +37,7 @@ class GroupedListCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.mdPlus, AppSpacing.xsPlus, AppSpacing.mdPlus, AppSpacing.xs),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xs),
             child: Row(
               children: [
                 Expanded(child: Text(title, style: context.text.title)),

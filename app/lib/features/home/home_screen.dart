@@ -13,7 +13,7 @@ import '../../widgets/spending_goal_bar.dart';
 import '../../widgets/summary_block.dart';
 import '../deposit/deposit_screen.dart';
 import '../purchase_form/add_purchase_screen.dart';
-import '../purchase_form/edit_purchase_dialog.dart';
+import '../purchase_form/edit_purchase_screen.dart';
 import 'widgets/balance_card.dart';
 import 'widgets/home_header.dart';
 import 'widgets/spending_limit_dialog.dart';
@@ -105,10 +105,10 @@ class HomeScreen extends StatelessWidget {
                 PurchaseListCard(
                   title: 'Compras ativas',
                   entries: entries,
-                  emptyMessage: 'Nenhuma compra ativa este mês.',
+                  emptyMessage: 'Nenhuma compra ativa este mês',
                   cardName: appState.cardName,
                   cardHue: appState.cardHue,
-                  onTap: (purchase) => showEditPurchaseDialog(context, purchase),
+                  onTap: (purchase) => openEditPurchase(context, purchase),
                 ),
             ],
           ),
@@ -128,9 +128,9 @@ class HomeScreen extends StatelessWidget {
       onSave: (limit) async {
         try {
           await context.read<AppState>().setSpendingLimit(limit);
-          AppToast.success(limit == null ? 'Meta de gastos removida.' : 'Meta de gastos definida.');
+          AppToast.success(limit == null ? 'Meta de gastos removida' : 'Meta de gastos definida');
         } catch (_) {
-          AppToast.error('Não foi possível salvar a meta.');
+          AppToast.error('Não foi possível salvar a meta');
         }
       },
     );

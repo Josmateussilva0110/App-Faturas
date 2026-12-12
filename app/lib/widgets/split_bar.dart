@@ -17,7 +17,7 @@ class SplitBar extends StatelessWidget {
     required this.shares,
     required this.total,
     this.fullLegend = false,
-    this.emptyMessage = 'Nada lançado neste mês.',
+    this.emptyMessage = 'Nada lançado neste mês',
   });
 
   final List<ShareSlice> shares;
@@ -57,7 +57,7 @@ class SplitBar extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.smPlus),
+        const SizedBox(height: AppSpacing.md),
         if (fullLegend)
           Wrap(
             spacing: AppSpacing.lg,
@@ -89,7 +89,11 @@ class _LegendItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = Text(text, overflow: TextOverflow.ellipsis, style: context.text.caption);
+    // Na legenda completa o texto quebra linha em vez de cortar: um nome
+    // longo com o valor não cabe em 320dp, e cortado some justo o valor.
+    final label = expand
+        ? Text(text, overflow: TextOverflow.ellipsis, style: context.text.caption)
+        : Text(text, style: context.text.caption);
 
     return Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
@@ -102,8 +106,8 @@ class _LegendItem extends StatelessWidget {
             shape: BoxShape.circle,
           ),
         ),
-        const SizedBox(width: AppSpacing.xsPlus),
-        if (expand) Expanded(child: label) else label,
+        const SizedBox(width: AppSpacing.sm),
+        if (expand) Expanded(child: label) else Flexible(child: label),
       ],
     );
   }

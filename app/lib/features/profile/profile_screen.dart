@@ -6,6 +6,7 @@ import '../../core/theme/app_typography.dart';
 import '../../data/services/auth_service.dart';
 import '../../state/app_state.dart';
 import '../../widgets/avatar_circle.dart';
+import '../../widgets/confirm_delete_dialog.dart';
 import '../../widgets/form_section_card.dart';
 import '../../widgets/section_label.dart';
 import '../../widgets/segmented_choice.dart';
@@ -28,6 +29,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _signOut() async {
     if (_signingOut) return;
+
+    // Confirmação antes de sair (Murphy): o botão fica no fim da tela, logo
+    // acima da barra de abas, e um toque perdido obrigava a digitar a senha
+    // de novo.
+    final confirmed = await showConfirmDeleteDialog(
+      context,
+      title: 'Sair da conta?',
+      message: 'Você vai precisar entrar com email e senha de novo.',
+      confirmLabel: 'Sair',
+    );
+    if (!confirmed || !mounted) return;
+
     setState(() => _signingOut = true);
 
     // Best effort: revoking server-side can fail (offline, token already
@@ -62,20 +75,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Row(
                 children: [
                   AvatarCircle(label: appState.currentUser.name, size: 56),
-                  const SizedBox(width: AppSpacing.mdPlus),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        appState.currentUser.name,
-                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
-                      ),
-                      // When the account has no username the name already *is*
-                      // the email — no point printing it twice.
-                      if (appState.currentUser.name != appState.currentUser.email)
-                        Text(appState.currentUser.email, style: const TextStyle(fontSize: 13)),
-                    ],
+                  const SizedBox(width: AppSpacing.md),
+                  // Expanded: sem ele um nome ou email longo passa da borda
+                  // do card; com ele o texto quebra linha dentro do espaço.
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          appState.currentUser.name,
+                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                        ),
+                        // When the account has no username the name already *is*
+                        // the email — no point printing it twice.
+                        if (appState.currentUser.name != appState.currentUser.email)
+                          Text(appState.currentUser.email, style: const TextStyle(fontSize: 13)),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -86,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SectionLabel('Aparência', icon: Icons.palette_outlined, iconColor: scheme.primary),
+                  SectionLabel('Aparência', icon: Icons.palette_outlined),
                   const SizedBox(height: AppSpacing.md),
                   SegmentedChoice<ThemeMode>(
                     value: appState.themeMode,
@@ -114,14 +131,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SectionLabel('Segurança', icon: Icons.lock_outline, iconColor: scheme.primary),
+                  SectionLabel('Segurança', icon: Icons.lock_outline),
                   const SizedBox(height: AppSpacing.sm),
                   InkWell(
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => const ChangePasswordScreen()),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.smPlus),
+                    // 48px de altura (Fitts): só com o padding a linha tinha
+                    // uns 40px de área de toque.
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
                       child: Row(
                         children: [
                           Expanded(child: Text('Alterar senha', style: context.text.body)),

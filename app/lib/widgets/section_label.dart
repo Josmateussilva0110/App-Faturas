@@ -7,15 +7,14 @@ import '../core/theme/app_typography.dart';
 ///
 /// Já foi caixa alta por padrão. O redesign tirou: com sete telas empilhando
 /// títulos gritados, a caixa alta deixava de destacar e virava ruído — e ela
-/// lê mais devagar que a frase normal. O texto sempre fica num cinza apagado;
-/// passe [iconColor] para tingir só o ícone, e a seção lê como codificada por
-/// cor sem o rótulo brigar por atenção.
+/// lê mais devagar que a frase normal. Texto e ícone ficam no mesmo cinza
+/// apagado: um ícone colorido por seção competia com as cores que carregam
+/// significado (cartões, status da fatura, entrada e saída).
 class SectionLabel extends StatelessWidget {
-  const SectionLabel(this.text, {super.key, this.icon, this.iconColor});
+  const SectionLabel(this.text, {super.key, this.icon});
 
   final String text;
   final IconData? icon;
-  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +24,8 @@ class SectionLabel extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: iconColor ?? textColor),
-        const SizedBox(width: AppSpacing.xsPlus),
+        Icon(icon, size: 16, color: textColor),
+        const SizedBox(width: AppSpacing.sm),
         Text(text, style: style),
       ],
     );

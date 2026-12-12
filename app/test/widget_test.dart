@@ -70,8 +70,8 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Informe seu email.'), findsOneWidget);
-    expect(find.text('Informe sua senha.'), findsOneWidget);
+    expect(find.text('Informe seu email'), findsOneWidget);
+    expect(find.text('Informe sua senha'), findsOneWidget);
     // Still on the login screen — nothing was submitted.
     expect(find.text('Bem-vindo de volta'), findsOneWidget);
   });
@@ -117,14 +117,14 @@ void main() {
 
     await _scrollMonthlyTo(tester, find.text('Conferência da fatura'));
     expect(find.text('Conferência da fatura'), findsOneWidget);
-    await _scrollMonthlyTo(tester, find.text('Bateu exatamente com a fatura.'));
+    await _scrollMonthlyTo(tester, find.text('Bateu exatamente com a fatura'));
     // Fatura (165) e registrado (165) batem: estado "Confere" — no bolso da
     // carteira e no detalhe do cartão aberto.
     expect(find.text('Confere'), findsNWidgets(2));
-    expect(find.text('Bateu exatamente com a fatura.'), findsOneWidget);
+    expect(find.text('Bateu exatamente com a fatura'), findsOneWidget);
 
     // O diálogo abre com o valor atual e mostra o total registrado.
-    await tester.tap(find.text('Bateu exatamente com a fatura.'));
+    await tester.tap(find.text('Bateu exatamente com a fatura'));
     await tester.pumpAndSettle();
     expect(find.text('Fatura · Nubank'), findsOneWidget);
     expect(find.text('Registrado no app: R\$ 165,00'), findsOneWidget);
@@ -267,6 +267,16 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Sair da conta'));
+    await tester.pumpAndSettle();
+
+    // Cancelar mantém a sessão: a confirmação existe para o toque perdido.
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(tokenManager.accessToken, isNotNull);
+
+    await tester.tap(find.text('Sair da conta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Sair'));
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(FilledButton, 'Entrar'), findsOneWidget);

@@ -94,13 +94,13 @@ class SegmentedChoice<T> extends StatelessWidget {
           borderRadius: radius,
           child: Container(
             alignment: Alignment.center,
-            padding: padding ?? const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            padding: padding ?? const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[
                   Icon(icon, size: fontSize + 3, color: foreground),
-                  const SizedBox(width: AppSpacing.xsPlus),
+                  const SizedBox(width: AppSpacing.sm),
                 ],
                 Flexible(
                   child: Text(

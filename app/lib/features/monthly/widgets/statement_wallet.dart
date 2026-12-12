@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
@@ -61,7 +62,8 @@ class _StatementWalletState extends State<StatementWallet> {
         // Troca com um fade curto: sem ele o detalhe pulava de um cartão
         // para o outro e o olho não ligava a troca ao toque.
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 220),
+          duration: AppMotion.medium,
+          switchInCurve: AppMotion.curve,
           child: StatementCard(
             key: ValueKey(selected.card.id),
             check: selected,
@@ -118,8 +120,8 @@ class _Wallet extends StatelessWidget {
           for (var k = 0; k < n; k++)
             AnimatedPositioned(
               key: ValueKey(ordered[k].card.id),
-              duration: const Duration(milliseconds: 360),
-              curve: Curves.easeOutCubic,
+              duration: AppMotion.slow,
+              curve: AppMotion.curve,
               top: topOf(k),
               left: AppSpacing.md,
               right: AppSpacing.md,
@@ -157,13 +159,13 @@ class _TiltedCard extends StatelessWidget {
     final palette = context.palette;
     final scheme = Theme.of(context).colorScheme;
     final base = palette.avatarBackground(check.card.resolvedHue);
-    final fg = palette.onHero;
+    final fg = palette.avatarForeground(check.card.resolvedHue);
     final style = StatementStyle.of(check.status, scheme: scheme, palette: palette);
 
     return TweenAnimationBuilder<double>(
       tween: Tween(end: selected ? 0 : 1),
-      duration: const Duration(milliseconds: 320),
-      curve: Curves.easeOut,
+      duration: AppMotion.slow,
+      curve: AppMotion.curve,
       builder: (context, t, child) {
         // Eixo na base: o cartão tomba para trás a partir de onde entra no
         // bolso, como se estivesse encostado nos outros.
@@ -184,7 +186,8 @@ class _TiltedCard extends StatelessWidget {
         child: GestureDetector(
           onTap: onTap,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 320),
+            duration: AppMotion.slow,
+            curve: AppMotion.curve,
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -219,7 +222,7 @@ class _TiltedCard extends StatelessWidget {
                     // Fundo branco para o ícone de status ler sobre qualquer
                     // cor de cartão — a cor dele é a mesma do detalhe.
                     Container(
-                      padding: const EdgeInsets.all(3),
+                      padding: const EdgeInsets.all(AppSpacing.xs),
                       decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
                       child: Icon(style.icon, size: 16, color: style.color),
                     ),
@@ -237,7 +240,7 @@ class _TiltedCard extends StatelessWidget {
                     // que está registrado.
                     Text(
                       formatMoney(check.billed ?? check.registered),
-                      style: context.text.body.copyWith(color: fg, fontWeight: FontWeight.w700),
+                      style: context.text.body.copyWith(color: fg, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -323,7 +326,7 @@ class _Pocket extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smPlus, vertical: AppSpacing.xs),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
                 decoration: BoxDecoration(
                   color: style.color.withValues(alpha: 0.22),
                   borderRadius: BorderRadius.circular(AppRadius.pill),

@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../widgets/app_dialog.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/utils/formatters.dart';
 import '../../state/app_state.dart';
 import '../../widgets/app_text_field.dart';
 
@@ -53,7 +54,7 @@ class _ShareBillDialogState extends State<ShareBillDialog> {
     super.dispose();
   }
 
-  double get _discount => double.tryParse(_discountController.text.replaceAll(',', '.')) ?? 0;
+  double get _discount => parseMoney(_discountController.text) ?? 0;
 
   String _shareText(AppState appState) => appState.buildShareText(
     label: widget.label,
@@ -95,7 +96,7 @@ class _ShareBillDialogState extends State<ShareBillDialog> {
               text,
               // Monoespaçada como o bloco ``` do WhatsApp, para a prévia mostrar
               // as colunas alinhadas do jeito que a pessoa vai receber.
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.5),
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12, height: 1.5),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -128,7 +129,7 @@ class _ShareBillDialogState extends State<ShareBillDialog> {
           if (_copied) ...[
             const SizedBox(height: AppSpacing.sm),
             Center(
-              child: Text('Copiado!', style: TextStyle(fontSize: 12, color: scheme.primary)),
+              child: Text('Texto copiado', style: TextStyle(fontSize: 12, color: scheme.primary)),
             ),
           ],
         ],

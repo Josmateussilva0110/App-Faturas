@@ -33,9 +33,19 @@ class SpendingGoalBar extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.xs),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: progress == null ? _prompt(context) : _bar(context, progress),
+      // Altura mínima de 44px (Fitts): o convite "Definir meta" sozinho tinha
+      // pouco mais de 20px de área de toque.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: progress == null ? _prompt(context) : _bar(context, progress),
+          ),
+        ),
       ),
     );
   }
@@ -81,12 +91,12 @@ class SpendingGoalBar extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Text(
               '${(progress * 100).round()}%',
-              style: context.text.field.copyWith(color: tone, fontWeight: FontWeight.w700),
+              style: context.text.field.copyWith(color: tone, fontWeight: FontWeight.w600),
             ),
           ],
         ),
         if (label != null) ...[
-          const SizedBox(height: AppSpacing.xsPlus),
+          const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
               Expanded(

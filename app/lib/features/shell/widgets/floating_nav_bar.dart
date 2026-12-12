@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 
@@ -101,8 +102,8 @@ class _NavItem extends StatelessWidget {
               // A pílula cresce de largura ao selecionar, a mesma ideia do
               // indicador do NavigationBar do Material.
               AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOut,
+                duration: AppMotion.fast,
+                curve: AppMotion.curve,
                 width: selected ? 52 : 32,
                 height: 28,
                 decoration: BoxDecoration(
@@ -117,8 +118,8 @@ class _NavItem extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  fontSize: 12,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
                 ),
               ),

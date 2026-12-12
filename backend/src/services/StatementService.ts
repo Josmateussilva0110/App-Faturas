@@ -64,8 +64,9 @@ class StatementService {
 
       // Confere a posse do cartão explicitamente: o RLS esconde o cartão de
       // outro usuário desta consulta, então não achar significa "não é seu".
-      // A FK sozinha não bastaria — ela valida que o cartão existe, não que
-      // ele é de quem está pedindo.
+      // A FK composta (card_id, user_id) também barra isso no banco; esta
+      // consulta fica como defesa em profundidade e para devolver um 404
+      // limpo antes de tentar gravar.
       const { data: card, error: cardError } = await supabase
         .from("cards")
         .select("id")

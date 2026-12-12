@@ -95,8 +95,9 @@ class _Arrow extends StatelessWidget {
       icon: Icon(icon, size: 20),
       tooltip: tooltip,
       color: Theme.of(context).colorScheme.onSurfaceVariant,
-      visualDensity: VisualDensity.compact,
-      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+      // 44px de alvo (Fitts): com 32 o toque escorregava para o mês errado
+      // no celular. O ícone continua do mesmo tamanho.
+      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
       padding: EdgeInsets.zero,
     );
   }
@@ -115,19 +116,32 @@ class _TodayChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return Material(
-      color: palette.trackSurface,
-      borderRadius: BorderRadius.circular(AppRadius.pill),
-      clipBehavior: Clip.antiAlias,
+    // A pílula continua pequena, mas o toque vale numa área de 44px de altura
+    // em volta dela (Fitts): a pílula sozinha tinha uns 28px.
+    return Semantics(
+      button: true,
       child: InkWell(
         onTap: onPressed,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xsPlus),
-          child: Text(
-            'Hoje',
-            style: context.text.caption.copyWith(
-              fontWeight: FontWeight.w700,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+        customBorder: const StadiumBorder(),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+          child: Center(
+            widthFactor: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: palette.trackSurface,
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+                child: Text(
+                  'Hoje',
+                  style: context.text.caption.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
             ),
           ),
         ),

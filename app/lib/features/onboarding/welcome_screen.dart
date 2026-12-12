@@ -16,17 +16,17 @@ class WelcomeScreen extends StatelessWidget {
     (
       asset: 'feature_installments',
       title: 'Parcelas sob controle',
-      description: 'Veja quanto cai na fatura de cada mês, sem planilha.',
+      description: 'Veja quanto cai na fatura de cada mês, sem planilha',
     ),
     (
       asset: 'feature_cards',
       title: 'Cartões separados',
-      description: 'Cada compra no seu cartão, com o total por fatura.',
+      description: 'Cada compra no seu cartão, com o total por fatura',
     ),
     (
       asset: 'feature_people',
       title: 'Divisão entre pessoas',
-      description: 'Saiba na hora quanto cada um ainda te deve.',
+      description: 'Saiba na hora quanto cada um ainda te deve',
     ),
   ];
 
@@ -92,14 +92,14 @@ class WelcomeScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 28,
                                 height: 1.2,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                                 color: scheme.onSurface,
                               ),
                             ),
                             const SizedBox(height: AppSpacing.md),
                             Text(
                               'Compras parceladas, cartões e o que cada pessoa deve — '
-                              'tudo somado pra você.',
+                              'tudo somado pra você',
                               style: TextStyle(
                                 fontSize: 15,
                                 height: 1.4,
@@ -149,7 +149,7 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'Acesso apenas para contas já cadastradas.',
+                      'Acesso apenas para contas já cadastradas',
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
                     ),
@@ -183,7 +183,7 @@ class _Wordmark extends StatelessWidget {
           'Faturas',
           style: TextStyle(
             fontSize: 20,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w600,
             color: scheme.onSurface,
           ),
         ),
@@ -213,11 +213,11 @@ class _FeatureRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(title, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+              Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
               const SizedBox(height: AppSpacing.xxs),
               Text(
                 description,
-                style: TextStyle(fontSize: 12.5, height: 1.35, color: scheme.onSurfaceVariant),
+                style: TextStyle(fontSize: 13, height: 1.4, color: scheme.onSurfaceVariant),
               ),
             ],
           ),

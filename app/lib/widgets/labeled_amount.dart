@@ -46,7 +46,7 @@ class LabeledAmount extends StatelessWidget {
         Text(
           value,
           style: (emphasized ? text.money : text.body).copyWith(
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: color,
           ),
           overflow: TextOverflow.ellipsis,

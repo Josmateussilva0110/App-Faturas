@@ -124,7 +124,7 @@ void main() {
     // WidgetTester trata o overflow como exceção não esperada.
     await _scrollMonthlyTo(tester, find.text('Conferência da fatura'));
     expect(find.text('Conferência da fatura'), findsOneWidget);
-    await _scrollMonthlyTo(tester, find.text('Bateu exatamente com a fatura.'));
+    await _scrollMonthlyTo(tester, find.text('Bateu exatamente com a fatura'));
     expect(find.text('Confere'), findsNWidgets(2));
 
     // A lista só constrói o que está no viewport, então o resto da tela só

@@ -63,7 +63,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
               else
                 GroupedListCard(
                   title: 'Gastos por pessoa',
-                  empty: const EmptyState(message: 'Nenhuma compra ativa neste mês.'),
+                  empty: const EmptyState(message: 'Nenhuma compra ativa neste mês'),
                   children: [
                     for (final person in people)
                       PersonRow(

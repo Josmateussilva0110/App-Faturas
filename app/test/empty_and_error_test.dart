@@ -68,7 +68,7 @@ void main() {
     // A mensagem do servidor, não a frase de lista vazia.
     await _scrollHomeTo(tester, find.widgetWithText(OutlinedButton, 'Tentar de novo'));
     expect(find.text('Servidor indisponível.'), findsOneWidget);
-    expect(find.text('Nenhuma compra ativa este mês.'), findsNothing);
+    expect(find.text('Nenhuma compra ativa este mês'), findsNothing);
     expect(find.widgetWithText(OutlinedButton, 'Tentar de novo'), findsOneWidget);
 
     // O retry busca de novo — e, com o servidor de volta, a tela se recupera
@@ -99,8 +99,8 @@ void main() {
     await _signIn(tester);
 
     // Vazio de verdade: sem botão de retry, que aqui não teria o que corrigir.
-    await _scrollHomeTo(tester, find.text('Nenhuma compra ativa este mês.'));
-    expect(find.text('Nenhuma compra ativa este mês.'), findsOneWidget);
+    await _scrollHomeTo(tester, find.text('Nenhuma compra ativa este mês'));
+    expect(find.text('Nenhuma compra ativa este mês'), findsOneWidget);
     expect(find.widgetWithText(OutlinedButton, 'Tentar de novo'), findsNothing);
 
     await tester.pump(const Duration(seconds: 3));
