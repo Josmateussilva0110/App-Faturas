@@ -59,8 +59,20 @@ String formatMoney(num value) {
 /// "1234.56". Returns null when the text isn't a usable positive amount —
 /// the callers treat that as "don't submit", so it also rejects zero and
 /// negatives instead of letting the backend do it.
+///
+/// Aceita também o que o usuário cola ou digita no formato que o próprio app
+/// exibe — "R$ 1.234,56", "1.234" —, em vez de travar o botão de salvar sem
+/// dizer por quê (lei de Postel).
 double? parseMoney(String text) {
-  final value = double.tryParse(text.trim().replaceAll(',', '.'));
+  var clean = text.replaceAll(RegExp(r'R\$|\s'), '');
+  if (clean.contains(',')) {
+    // Vírgula decimal: os pontos só podem ser milhar.
+    clean = clean.replaceAll('.', '').replaceAll(',', '.');
+  } else if ('.'.allMatches(clean).length > 1 || RegExp(r'\.\d{3}$').hasMatch(clean)) {
+    // "1.234.567" ou "1.234": ponto de milhar, não decimal.
+    clean = clean.replaceAll('.', '');
+  }
+  final value = double.tryParse(clean);
   if (value == null || value <= 0) return null;
   return value;
 }

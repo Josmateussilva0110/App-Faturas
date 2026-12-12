@@ -68,7 +68,6 @@ class MoneyListRow extends StatelessWidget {
               icon: const Icon(Icons.close, size: 18),
               color: scheme.onSurfaceVariant,
               tooltip: 'Remover',
-              visualDensity: VisualDensity.compact,
             ),
           ],
         ),

@@ -6,6 +6,7 @@ import '../../core/theme/app_typography.dart';
 import '../../data/services/auth_service.dart';
 import '../../state/app_state.dart';
 import '../../widgets/avatar_circle.dart';
+import '../../widgets/confirm_delete_dialog.dart';
 import '../../widgets/form_section_card.dart';
 import '../../widgets/section_label.dart';
 import '../../widgets/segmented_choice.dart';
@@ -28,6 +29,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _signOut() async {
     if (_signingOut) return;
+
+    // Confirmação antes de sair (Murphy): o botão fica no fim da tela, logo
+    // acima da barra de abas, e um toque perdido obrigava a digitar a senha
+    // de novo.
+    final confirmed = await showConfirmDeleteDialog(
+      context,
+      title: 'Sair da conta?',
+      message: 'Você vai precisar entrar com email e senha de novo.',
+      confirmLabel: 'Sair',
+    );
+    if (!confirmed || !mounted) return;
+
     setState(() => _signingOut = true);
 
     // Best effort: revoking server-side can fail (offline, token already
@@ -120,8 +133,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => const ChangePasswordScreen()),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.smPlus),
+                    // 48px de altura (Fitts): só com o padding a linha tinha
+                    // uns 40px de área de toque.
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
                       child: Row(
                         children: [
                           Expanded(child: Text('Alterar senha', style: context.text.body)),

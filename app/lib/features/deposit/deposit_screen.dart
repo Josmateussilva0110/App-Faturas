@@ -232,7 +232,6 @@ class _AddButton extends StatelessWidget {
       onPressed: onPressed,
       tooltip: tooltip,
       icon: const Icon(Icons.add, size: 18),
-      visualDensity: VisualDensity.compact,
     );
   }
 }

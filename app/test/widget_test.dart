@@ -269,6 +269,16 @@ void main() {
     await tester.tap(find.text('Sair da conta'));
     await tester.pumpAndSettle();
 
+    // Cancelar mantém a sessão: a confirmação existe para o toque perdido.
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(tokenManager.accessToken, isNotNull);
+
+    await tester.tap(find.text('Sair da conta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Sair'));
+    await tester.pumpAndSettle();
+
     expect(find.widgetWithText(FilledButton, 'Entrar'), findsOneWidget);
     expect(tokenManager.accessToken, isNull);
     expect(tokenManager.refreshToken, isNull);

@@ -33,9 +33,19 @@ class SpendingGoalBar extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.xs),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: progress == null ? _prompt(context) : _bar(context, progress),
+      // Altura mínima de 44px (Fitts): o convite "Definir meta" sozinho tinha
+      // pouco mais de 20px de área de toque.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: progress == null ? _prompt(context) : _bar(context, progress),
+          ),
+        ),
       ),
     );
   }

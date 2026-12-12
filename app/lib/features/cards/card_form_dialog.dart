@@ -66,9 +66,9 @@ class _CardDialogState extends State<_CardDialog> {
           const SizedBox(height: AppSpacing.lg),
           Text('Cor', style: context.text.field),
           const SizedBox(height: AppSpacing.sm),
+          // Sem espaçamento: cada bolinha já traz 5px de folga tocável em
+          // volta, o que dá o mesmo vão visual de antes.
           Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
             children: [
               _Swatch(
                 hue: _autoHue,
@@ -128,34 +128,38 @@ class _Swatch extends StatelessWidget {
       selected: selected,
       button: true,
       label: auto ? 'Cor automática' : 'Cor $hue',
+      // A bolinha tem 34px, mas o toque vale nos 44px em volta (Fitts).
       child: InkWell(
         onTap: onTap,
         customBorder: const CircleBorder(),
-        child: Container(
-          width: 34,
-          height: 34,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-            // O anel de seleção fica fora da bolinha, com um vão: por dentro
-            // ele brigaria com a cor que está sendo escolhida.
-            border: selected
-                ? Border.all(color: scheme.onSurface, width: 2)
-                : Border.all(color: Colors.transparent, width: 2),
+        child: Padding(
+          padding: const EdgeInsets.all(5),
+          child: Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              // O anel de seleção fica fora da bolinha, com um vão: por dentro
+              // ele brigaria com a cor que está sendo escolhida.
+              border: selected
+                  ? Border.all(color: scheme.onSurface, width: 2)
+                  : Border.all(color: Colors.transparent, width: 2),
+            ),
+            child: auto
+                ? const Text(
+                    'A',
+                    style: TextStyle(
+                      color: AppColors.avatarForeground,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                    ),
+                  )
+                : selected
+                    ? const Icon(Icons.check, size: 18, color: AppColors.avatarForeground)
+                    : null,
           ),
-          child: auto
-              ? const Text(
-                  'A',
-                  style: TextStyle(
-                    color: AppColors.avatarForeground,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 13,
-                  ),
-                )
-              : selected
-                  ? const Icon(Icons.check, size: 18, color: AppColors.avatarForeground)
-                  : null,
         ),
       ),
     );

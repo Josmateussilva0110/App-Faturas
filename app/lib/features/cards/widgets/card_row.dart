@@ -61,10 +61,9 @@ class CardRow extends StatelessWidget {
               ],
             ),
           ),
-          // Menores que o padrão do IconButton: são ações de apoio numa
-          // linha de uma coisa só, e no tamanho cheio pesavam mais que o
-          // nome do cartão. Não encolhem até virar alvo difícil, porque uma
-          // das duas apaga.
+          // Ícone pequeno para não pesar mais que o nome do cartão, mas alvo
+          // de 44px: editar e excluir ficam lado a lado, e errar um pelo
+          // outro abre a confirmação de exclusão (Fitts).
           _RowAction(
             icon: Icons.edit_outlined,
             tooltip: 'Editar cartão',
@@ -92,9 +91,8 @@ class CardRow extends StatelessWidget {
 
 /// Ação de apoio numa linha de lista: ícone só, sem fundo.
 ///
-/// 36x36 — abaixo do IconButton padrão, que num card de uma linha ocupava
-/// mais altura que o conteúdo, e acima do aperto que faria o usuário errar
-/// entre editar e excluir, que ficam lado a lado.
+/// 44x44 — o mínimo de alvo de toque; o visual continua o de um ícone
+/// de 18px sem fundo.
 class _RowAction extends StatelessWidget {
   const _RowAction({
     required this.icon,
@@ -115,9 +113,8 @@ class _RowAction extends StatelessWidget {
       icon: Icon(icon, size: 18),
       color: color,
       tooltip: tooltip,
-      constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
       padding: EdgeInsets.zero,
-      visualDensity: VisualDensity.compact,
     );
   }
 }

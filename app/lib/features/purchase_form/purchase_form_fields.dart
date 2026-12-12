@@ -75,7 +75,7 @@ class _PurchaseFormFieldsState extends State<PurchaseFormFields> {
     super.dispose();
   }
 
-  double? get _parsedAmount => double.tryParse(_amountController.text.replaceAll(',', '.'));
+  double? get _parsedAmount => parseMoney(_amountController.text);
 
   bool get _isValid =>
       _nameController.text.trim().isNotEmpty &&

@@ -125,10 +125,14 @@ class _BalanceCardState extends State<BalanceCard> {
               Row(
                 children: [
                   Expanded(
+                    // A ação principal da Home vem preenchida; Depositar fica
+                    // no contorno (Von Restorff): as duas iguais disputavam o
+                    // olhar, e lançar compra é o que o usuário mais faz.
                     child: _HeroAction(
                       icon: Icons.add,
                       label: 'Nova compra',
                       color: fg,
+                      primary: true,
                       onPressed: widget.onNewPurchase,
                     ),
                   ),
@@ -197,6 +201,7 @@ class _HeroAction extends StatelessWidget {
     required this.label,
     required this.color,
     required this.onPressed,
+    this.primary = false,
   });
 
   final IconData icon;
@@ -204,8 +209,25 @@ class _HeroAction extends StatelessWidget {
   final Color color;
   final VoidCallback onPressed;
 
+  /// Preenchido na cor do texto do card, com o texto na cor do card.
+  final bool primary;
+
   @override
   Widget build(BuildContext context) {
+    if (primary) {
+      return FilledButton.icon(
+        onPressed: onPressed,
+        icon: Icon(icon, size: 18),
+        label: Text(label, overflow: TextOverflow.ellipsis),
+        style: FilledButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: context.palette.hero,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+        ),
+      );
+    }
+
     return OutlinedButton.icon(
       onPressed: onPressed,
       icon: Icon(icon, size: 18),

@@ -56,7 +56,6 @@ class InstallmentPicker extends StatelessWidget {
         Wrap(
           alignment: WrapAlignment.center,
           spacing: AppSpacing.xsPlus,
-          runSpacing: AppSpacing.sm,
           children: [
             for (final preset in presets)
               ChoiceChip(
@@ -65,9 +64,11 @@ class InstallmentPicker extends StatelessWidget {
                 onSelected: (_) => onChanged(preset),
                 showCheckmark: false,
                 shape: const StadiumBorder(),
-                // Compactos para os seis caberem numa linha num celular comum.
+                // Compactos para os seis caberem numa linha num celular comum,
+                // mas com o alvo de toque padrão de 48px em volta (Fitts) — o
+                // visual não muda, só a área que responde ao dedo.
                 visualDensity: VisualDensity.compact,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                materialTapTargetSize: MaterialTapTargetSize.padded,
                 labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
                 backgroundColor: context.palette.trackSurface,
                 selectedColor: scheme.primary,

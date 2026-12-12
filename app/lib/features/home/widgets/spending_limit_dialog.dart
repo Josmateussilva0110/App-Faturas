@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/formatters.dart';
 import '../../../widgets/app_text_field.dart';
 
 /// "Meta de gastos" dialog: lets the user set, change, or remove their
@@ -39,7 +40,7 @@ class _SpendingLimitDialogState extends State<_SpendingLimitDialog> {
     super.dispose();
   }
 
-  double? get _parsed => double.tryParse(_controller.text.replaceAll(',', '.'));
+  double? get _parsed => parseMoney(_controller.text);
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +98,7 @@ class _SpendingLimitDialogState extends State<_SpendingLimitDialog> {
 
   String _stripTrailingZero(double amount) {
     final text = amount.toStringAsFixed(2);
-    return text.endsWith('.00') ? text.substring(0, text.length - 3) : text;
+    // Vírgula, como o resto do app mostra dinheiro.
+    return (text.endsWith('.00') ? text.substring(0, text.length - 3) : text).replaceAll('.', ',');
   }
 }
