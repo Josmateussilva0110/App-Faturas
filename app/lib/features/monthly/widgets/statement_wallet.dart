@@ -159,7 +159,7 @@ class _TiltedCard extends StatelessWidget {
     final palette = context.palette;
     final scheme = Theme.of(context).colorScheme;
     final base = palette.avatarBackground(check.card.resolvedHue);
-    final fg = palette.onHero;
+    final fg = palette.avatarForeground(check.card.resolvedHue);
     final style = StatementStyle.of(check.status, scheme: scheme, palette: palette);
 
     return TweenAnimationBuilder<double>(

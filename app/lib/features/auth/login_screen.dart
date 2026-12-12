@@ -91,11 +91,12 @@ class _LoginScreenState extends State<LoginScreen> {
     await context.read<AppState>().load();
     if (!mounted) return;
 
-    AppToast.success('Sessão iniciada');
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const AppEntry()),
       (route) => false,
     );
+    // Depois da navegação: aviso mostrado antes do push seria fechado por ele.
+    AppToast.success('Sessão iniciada');
   }
 
   /// The backend answers a 422 pointing at the offending field; show it

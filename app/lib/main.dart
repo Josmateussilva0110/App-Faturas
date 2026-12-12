@@ -54,6 +54,7 @@ class FaturaApp extends StatelessWidget {
             title: 'Faturas',
             debugShowCheckedModeBanner: false,
             navigatorKey: AppToast.navigatorKey,
+            navigatorObservers: [AppToast.navigatorObserver],
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: themeMode,

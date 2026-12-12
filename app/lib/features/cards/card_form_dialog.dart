@@ -123,6 +123,7 @@ class _Swatch extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final color = context.palette.avatarBackground(hue);
+    final fg = context.palette.avatarForeground(hue);
 
     return Semantics(
       selected: selected,
@@ -149,16 +150,16 @@ class _Swatch extends StatelessWidget {
                   : Border.all(color: Colors.transparent, width: 2),
             ),
             child: auto
-                ? const Text(
+                ? Text(
                     'A',
                     style: TextStyle(
-                      color: AppColors.avatarForeground,
+                      color: fg,
                       fontWeight: FontWeight.w600,
                       fontSize: 13,
                     ),
                   )
                 : selected
-                    ? const Icon(Icons.check, size: 18, color: AppColors.avatarForeground)
+                    ? Icon(Icons.check, size: 18, color: fg)
                     : null,
           ),
         ),

@@ -46,6 +46,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   // a cor que o usuário escolheu para o cartão) — mas sem receber `dark`.
 
   Color avatarBackground(int hue) => AppColors.avatarBackground(hue, dark: dark);
+  Color avatarForeground(int hue) => AppColors.avatarForegroundFor(hue);
   Color tagBackground(int hue) => AppColors.tagBackground(hue, dark: dark);
   Color tagForeground(int hue) => AppColors.tagForeground(hue, dark: dark);
   Color iconTint(double hue) => AppColors.iconTint(hue, dark: dark);

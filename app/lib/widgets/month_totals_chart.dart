@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-import '../core/theme/app_colors.dart';
 import '../core/theme/app_palette.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
@@ -35,7 +34,9 @@ class MonthTotalsChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final line = context.palette.iconTint(AppColors.hueExpense);
+    // Teal do tema, não o laranja de despesa: uma curva laranja grande lia
+    // como o aviso âmbar de "perto do limite", mesmo num mês tranquilo.
+    final line = scheme.primary;
     final muted = scheme.onSurfaceVariant;
     final top = totals.fold<double>(0, math.max);
     // Folga no topo para a curva não encostar na borda; e um piso para o

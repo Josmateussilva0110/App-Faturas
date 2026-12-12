@@ -76,19 +76,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   AvatarCircle(label: appState.currentUser.name, size: 56),
                   const SizedBox(width: AppSpacing.md),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        appState.currentUser.name,
-                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                      ),
-                      // When the account has no username the name already *is*
-                      // the email — no point printing it twice.
-                      if (appState.currentUser.name != appState.currentUser.email)
-                        Text(appState.currentUser.email, style: const TextStyle(fontSize: 13)),
-                    ],
+                  // Expanded: sem ele um nome ou email longo passa da borda
+                  // do card; com ele o texto quebra linha dentro do espaço.
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          appState.currentUser.name,
+                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                        ),
+                        // When the account has no username the name already *is*
+                        // the email — no point printing it twice.
+                        if (appState.currentUser.name != appState.currentUser.email)
+                          Text(appState.currentUser.email, style: const TextStyle(fontSize: 13)),
+                      ],
+                    ),
                   ),
                 ],
               ),

@@ -51,18 +51,25 @@ class MoneyListRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(name, style: text.title, overflow: TextOverflow.ellipsis),
+                  Row(
+                    children: [
+                      Expanded(child: Text(name, style: text.title, overflow: TextOverflow.ellipsis)),
+                      const SizedBox(width: AppSpacing.sm),
+                      Text(valueLabel, style: text.money),
+                    ],
+                  ),
                   if (meta != null) ...[
                     const SizedBox(height: AppSpacing.xxs),
                     // Secundário de propósito: primeiro o usuário quer ver
                     // quanto aquela linha custa, e só depois o que sobrou.
-                    Text(meta!, style: text.caption, overflow: TextOverflow.ellipsis),
+                    // Fica embaixo do nome e do valor juntos, para ter a
+                    // largura toda e não cortar o saldo; se ainda assim não
+                    // couber, quebra a linha em vez de virar reticências.
+                    Text(meta!, style: text.caption),
                   ],
                 ],
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(valueLabel, style: text.money),
             IconButton(
               onPressed: onRemove,
               icon: const Icon(Icons.close, size: 18),

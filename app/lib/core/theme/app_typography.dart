@@ -28,16 +28,21 @@ class AppTypography extends ThemeExtension<AppTypography> {
       //
       // Sem letterSpacing negativo: abaixo de ~40px ele aperta os dígitos e
       // atrapalha a leitura dos valores.
-      hero: const TextStyle(fontSize: 34, fontWeight: FontWeight.w600, fontFeatures: _tabular),
-      money: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, fontFeatures: _tabular),
-      title: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
-      body: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, fontFeatures: _tabular),
-      label: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-      field: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant, fontFeatures: _tabular),
+      hero: const TextStyle(fontFamily: fontFamily, fontSize: 34, fontWeight: FontWeight.w600, fontFeatures: _tabular),
+      money: const TextStyle(fontFamily: fontFamily, fontSize: 16, fontWeight: FontWeight.w600, fontFeatures: _tabular),
+      title: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w500),
+      body: const TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w500, fontFeatures: _tabular),
+      label: const TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w500),
+      field: TextStyle(fontFamily: fontFamily, fontSize: 12, color: scheme.onSurfaceVariant, fontFeatures: _tabular),
       // 12 é o piso: 11px some em telas de densidade média.
-      caption: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant, fontFeatures: _tabular),
+      caption: TextStyle(fontFamily: fontFamily, fontSize: 12, color: scheme.onSurfaceVariant, fontFeatures: _tabular),
     );
   }
+
+  /// Fonte do app inteiro, registrada no pubspec. O tema a aplica no
+  /// `ThemeData`; quem monta um `TextStyle` que não herda do texto em volta
+  /// (estilo de botão, de AppBar) precisa repeti-la.
+  static const fontFamily = 'Manrope';
 
   /// Dígitos de largura fixa: os valores de uma lista se alinham em coluna,
   /// como num extrato, e um total que muda não faz o texto vizinho dançar.

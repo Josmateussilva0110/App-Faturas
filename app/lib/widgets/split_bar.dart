@@ -89,7 +89,11 @@ class _LegendItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = Text(text, overflow: TextOverflow.ellipsis, style: context.text.caption);
+    // Na legenda completa o texto quebra linha em vez de cortar: um nome
+    // longo com o valor não cabe em 320dp, e cortado some justo o valor.
+    final label = expand
+        ? Text(text, overflow: TextOverflow.ellipsis, style: context.text.caption)
+        : Text(text, style: context.text.caption);
 
     return Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
@@ -103,7 +107,7 @@ class _LegendItem extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
-        if (expand) Expanded(child: label) else label,
+        if (expand) Expanded(child: label) else Flexible(child: label),
       ],
     );
   }

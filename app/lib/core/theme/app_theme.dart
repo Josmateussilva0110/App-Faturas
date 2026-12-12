@@ -19,7 +19,8 @@ class AppTheme {
   static ThemeData light() => _light;
   static ThemeData dark() => _dark;
 
-  /// Esquema monocromático com as superfícies ajustadas à mão.
+  /// Esquema monocromático com as superfícies ajustadas à mão e o teal de
+  /// [AppColors] no lugar do primário cinza.
   ///
   /// O `monochrome` do Material dá cinzas harmônicos, mas as superfícies dele
   /// ficam todas no mesmo tom. O visual pede página cinza-clara e blocos
@@ -32,10 +33,11 @@ class AppTheme {
     );
     if (brightness == Brightness.dark) {
       return base.copyWith(
-        primary: const Color(0xFFEDEDEF),
-        onPrimary: const Color(0xFF151517),
-        primaryContainer: const Color(0xFF2E2E33),
-        onPrimaryContainer: const Color(0xFFEDEDEF),
+        primary: AppColors.accentDark,
+        onPrimary: AppColors.onAccentDark,
+        primaryContainer: AppColors.accentContainerDark,
+        onPrimaryContainer: AppColors.onAccentContainerDark,
+        inversePrimary: AppColors.accentLight,
         surface: const Color(0xFF0F0F11),
         surfaceContainerLowest: const Color(0xFF0B0B0C),
         surfaceContainerLow: const Color(0xFF141416),
@@ -46,10 +48,11 @@ class AppTheme {
       );
     }
     return base.copyWith(
-      primary: const Color(0xFF232326),
+      primary: AppColors.accentLight,
       onPrimary: Colors.white,
-      primaryContainer: const Color(0xFFE6E6EA),
-      onPrimaryContainer: const Color(0xFF1B1B1E),
+      primaryContainer: AppColors.accentContainerLight,
+      onPrimaryContainer: AppColors.onAccentContainerLight,
+      inversePrimary: AppColors.accentDark,
       surface: const Color(0xFFF3F3F5),
       surfaceContainerLowest: Colors.white,
       surfaceContainerLow: const Color(0xFFF8F8FA),
@@ -68,6 +71,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
+      fontFamily: AppTypography.fontFamily,
       // Os tokens do app vivem em extensões: assim todo widget os alcança
       // por `context.palette` / `context.text`, sem passar `dark` adiante.
       extensions: [AppPalette.of(scheme, brightness), AppTypography.of(scheme)],
@@ -75,7 +79,10 @@ class AppTheme {
       dividerColor: scheme.outlineVariant,
       textTheme: Typography.material2021(platform: TargetPlatform.android)
           .black
+          // O `black` do Material já traz "Roboto" em cada estilo, e isso
+          // vence o `fontFamily` do ThemeData; por isso a fonte vai aqui também.
           .apply(
+            fontFamily: AppTypography.fontFamily,
             bodyColor: scheme.onSurface,
             displayColor: scheme.onSurface,
           ),
@@ -86,6 +93,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         titleTextStyle: TextStyle(
+          fontFamily: AppTypography.fontFamily,
           fontWeight: FontWeight.w600,
           fontSize: 17,
           color: scheme.onSurface,
@@ -121,7 +129,7 @@ class AppTheme {
         style: FilledButton.styleFrom(
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          textStyle: const TextStyle(fontFamily: AppTypography.fontFamily, fontWeight: FontWeight.w600, fontSize: 14),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -129,7 +137,7 @@ class AppTheme {
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
           side: BorderSide(color: scheme.outlineVariant),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          textStyle: const TextStyle(fontFamily: AppTypography.fontFamily, fontWeight: FontWeight.w600, fontSize: 14),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(

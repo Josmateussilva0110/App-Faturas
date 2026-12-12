@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../widgets/grouped_list_card.dart';
@@ -45,7 +44,7 @@ class CardRow extends StatelessWidget {
             label: name,
             hue: hue,
             size: 40,
-            child: const Icon(Icons.credit_card, color: AppColors.avatarForeground, size: 18),
+            child: const Icon(Icons.credit_card, size: 18),
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(

@@ -164,7 +164,7 @@ class _CardFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = context.palette.avatarBackground(card.hue);
-    final fg = context.palette.onHero;
+    final fg = context.palette.avatarForeground(card.hue);
 
     return Container(
       height: 64,
@@ -223,7 +223,7 @@ class _HeroAction extends StatelessWidget {
           backgroundColor: color,
           foregroundColor: context.palette.hero,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          textStyle: const TextStyle(fontFamily: AppTypography.fontFamily, fontWeight: FontWeight.w600, fontSize: 14),
         ),
       );
     }
@@ -237,7 +237,7 @@ class _HeroAction extends StatelessWidget {
         backgroundColor: color.withValues(alpha: 0.08),
         side: BorderSide(color: color.withValues(alpha: 0.22)),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        textStyle: const TextStyle(fontFamily: AppTypography.fontFamily, fontWeight: FontWeight.w600, fontSize: 14),
       ),
     );
   }

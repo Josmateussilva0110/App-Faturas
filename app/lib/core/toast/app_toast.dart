@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
-import '../../core/theme/app_spacing.dart';
-
-import '../theme/app_motion.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
+import '../theme/app_palette.dart';
+import '../theme/app_spacing.dart';
+import '../theme/app_typography.dart';
 
 /// Global success/error/warning toast, floating at the **top** of the
 /// screen — no [BuildContext] required.
@@ -18,29 +20,28 @@ class AppToast {
 
   static OverlayEntry? _entry;
 
-  static void success(String message) => _show(message, icon: Icons.check_circle, background: _successColor);
-  static void warning(String message) => _show(message, icon: Icons.warning_amber_rounded, background: _warningColor);
+  /// Ligar em `MaterialApp.navigatorObservers`. Abrir outra tela ou diálogo
+  /// fecha o aviso: ele falava da tela anterior, e ficar por cima da nova só
+  /// atrapalha o primeiro toque nela.
+  static final NavigatorObserver navigatorObserver = _DismissOnPush();
 
-  static void error(String message) {
-    final context = navigatorKey.currentContext;
-    final scheme = context == null ? null : Theme.of(context).colorScheme;
-    _show(
-      message,
-      icon: Icons.error_outline,
-      background: scheme?.error ?? Colors.red,
-      foreground: scheme?.onError ?? Colors.white,
-    );
+  static void _dismissStale() {
+    final stale = _entry;
+    if (stale == null) return;
+    // Depois do frame: o push ainda está montando a rota. Só remove se for o
+    // mesmo aviso, para não apagar um que a tela nova acabou de mostrar.
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (!identical(_entry, stale)) return;
+      stale.remove();
+      _entry = null;
+    });
   }
 
-  static Color get _successColor => AppColors.toastBackground(AppColors.hueSavings);
-  static Color get _warningColor => AppColors.toastBackground(AppColors.hueWarning);
+  static void success(String message) => _show(message, _ToastKind.success);
+  static void warning(String message) => _show(message, _ToastKind.warning);
+  static void error(String message) => _show(message, _ToastKind.error);
 
-  static void _show(
-    String message, {
-    required IconData icon,
-    required Color background,
-    Color foreground = Colors.white,
-  }) {
+  static void _show(String message, _ToastKind kind) {
     final overlay = navigatorKey.currentState?.overlay;
     if (overlay == null) return;
 
@@ -51,9 +52,7 @@ class AppToast {
     entry = OverlayEntry(
       builder: (context) => _ToastBanner(
         message: message,
-        icon: icon,
-        background: background,
-        foreground: foreground,
+        kind: kind,
         onDismissed: () {
           entry.remove();
           if (identical(_entry, entry)) _entry = null;
@@ -65,19 +64,37 @@ class AppToast {
   }
 }
 
+enum _ToastKind {
+  success(Icons.check_rounded),
+  warning(Icons.priority_high_rounded),
+  error(Icons.close_rounded);
+
+  const _ToastKind(this.icon);
+  final IconData icon;
+
+  /// A cor do tipo vai só no ícone; o fundo é o grafite do card de destaque
+  /// nos dois temas. Por isso os tons são os claros, feitos para fundo escuro.
+  Color accent(AppPalette palette) => switch (this) {
+        _ToastKind.success => AppColors.iconTint(AppColors.hueSavings, dark: true),
+        _ToastKind.warning => palette.nearLimitOnHero,
+        _ToastKind.error => palette.overLimitOnHero,
+      };
+}
+
+class _DismissOnPush extends NavigatorObserver {
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => AppToast._dismissStale();
+}
+
 class _ToastBanner extends StatefulWidget {
   const _ToastBanner({
     required this.message,
-    required this.icon,
-    required this.background,
-    required this.foreground,
+    required this.kind,
     required this.onDismissed,
   });
 
   final String message;
-  final IconData icon;
-  final Color background;
-  final Color foreground;
+  final _ToastKind kind;
   final VoidCallback onDismissed;
 
   @override
@@ -86,8 +103,10 @@ class _ToastBanner extends StatefulWidget {
 
 class _ToastBannerState extends State<_ToastBanner> with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(vsync: this, duration: AppMotion.medium);
-  late final _offset = Tween<Offset>(begin: const Offset(0, -1), end: Offset.zero)
-      .animate(CurvedAnimation(parent: _controller, curve: AppMotion.curve));
+  late final _curved = CurvedAnimation(parent: _controller, curve: AppMotion.curve);
+  // Desce só um pouco e cresce de leve: chega sem atravessar a tela.
+  late final _offset = Tween<Offset>(begin: const Offset(0, -0.4), end: Offset.zero).animate(_curved);
+  late final _scale = Tween<double>(begin: 0.96, end: 1).animate(_curved);
 
   @override
   void initState() {
@@ -108,62 +127,90 @@ class _ToastBannerState extends State<_ToastBanner> with SingleTickerProviderSta
 
   @override
   void dispose() {
+    _curved.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
+    final accent = widget.kind.accent(palette);
+
     return Positioned(
       top: 0,
       left: 0,
       right: 0,
       child: SafeArea(
-        child: SlideTransition(
-          position: _offset,
-          child: FadeTransition(
-            opacity: _controller,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Material(
-                color: Colors.transparent,
-                child: GestureDetector(
-                  onTap: _dismiss,
-                  onVerticalDragEnd: (details) {
-                    if ((details.primaryVelocity ?? 0) < 0) _dismiss();
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.md,
-                    ),
-                    decoration: BoxDecoration(
-                      color: widget.background,
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                      // Exceção deliberada ao `AppPalette.shadowMedium`, que
-                      // some no tema escuro: o fundo do toast é escuro fixo
-                      // nos dois temas, então ele precisa da sombra sempre
-                      // para se descolar do conteúdo atrás.
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x33000000),
-                          blurRadius: 12,
-                          offset: Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(widget.icon, color: widget.foreground, size: 20),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: Text(
-                            widget.message,
-                            style: TextStyle(color: widget.foreground, fontWeight: FontWeight.w600),
+        child: Padding(
+          // Recuo lateral da largura de um botão da AppBar: o aviso fica
+          // no meio e deixa livres o "voltar" à esquerda e a ação à
+          // direita, que antes ficavam embaixo dele por 3 segundos.
+          padding: const EdgeInsets.symmetric(horizontal: kToolbarHeight, vertical: AppSpacing.sm),
+          // Largura do conteúdo, centrado: mensagem curta vira uma cápsula
+          // pequena, em vez de uma faixa ocupando a tela toda.
+          child: Center(
+            child: SlideTransition(
+              position: _offset,
+              child: ScaleTransition(
+                scale: _scale,
+                child: FadeTransition(
+                  opacity: _curved,
+                  child: Semantics(
+                    liveRegion: true,
+                    child: GestureDetector(
+                      onTap: _dismiss,
+                      onVerticalDragEnd: (details) {
+                        if ((details.primaryVelocity ?? 0) < 0) _dismiss();
+                      },
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.sm,
+                            AppSpacing.sm,
+                            AppSpacing.lg,
+                            AppSpacing.sm,
+                          ),
+                          decoration: BoxDecoration(
+                            color: palette.hero,
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            // No escuro o grafite quase encosta no fundo da
+                            // página: é a borda clara que desenha o contorno.
+                            border: Border.all(color: palette.onHero.withValues(alpha: 0.08)),
+                            // Exceção deliberada ao `AppPalette.shadowMedium`,
+                            // que some no tema escuro: no claro a sombra é o
+                            // que descola o toast do conteúdo atrás.
+                            boxShadow: const [
+                              BoxShadow(color: Color(0x29000000), blurRadius: 24, offset: Offset(0, 8)),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // O tipo do aviso num círculo tingido: a cor
+                              // diz "deu certo / atenção / erro" sem pintar
+                              // a caixa inteira.
+                              Container(
+                                width: 28,
+                                height: 28,
+                                decoration: BoxDecoration(
+                                  color: accent.withValues(alpha: 0.18),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(widget.kind.icon, size: 16, color: accent),
+                              ),
+                              const SizedBox(width: AppSpacing.md),
+                              Flexible(
+                                child: Text(
+                                  widget.message,
+                                  style: context.text.label.copyWith(color: palette.onHero),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
