@@ -12,7 +12,7 @@ import '../../widgets/purchase_list_card.dart';
 import '../../widgets/section_label.dart';
 import '../../widgets/split_bar.dart';
 import '../../widgets/summary_block.dart';
-import '../purchase_form/edit_purchase_dialog.dart';
+import '../purchase_form/edit_purchase_screen.dart';
 import 'widgets/month_overview_card.dart';
 import 'widgets/statement_wallet.dart';
 
@@ -129,7 +129,7 @@ class MonthlyScreen extends StatelessWidget {
                   cardName: appState.cardName,
                   cardHue: appState.cardHue,
                   alwaysShowPerson: true,
-                  onTap: (purchase) => showEditPurchaseDialog(context, purchase),
+                  onTap: (purchase) => openEditPurchase(context, purchase),
                 ),
             ],
           ),

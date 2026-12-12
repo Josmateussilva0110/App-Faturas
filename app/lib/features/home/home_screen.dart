@@ -13,7 +13,7 @@ import '../../widgets/spending_goal_bar.dart';
 import '../../widgets/summary_block.dart';
 import '../deposit/deposit_screen.dart';
 import '../purchase_form/add_purchase_screen.dart';
-import '../purchase_form/edit_purchase_dialog.dart';
+import '../purchase_form/edit_purchase_screen.dart';
 import 'widgets/balance_card.dart';
 import 'widgets/home_header.dart';
 import 'widgets/spending_limit_dialog.dart';
@@ -108,7 +108,7 @@ class HomeScreen extends StatelessWidget {
                   emptyMessage: 'Nenhuma compra ativa este mês',
                   cardName: appState.cardName,
                   cardHue: appState.cardHue,
-                  onTap: (purchase) => showEditPurchaseDialog(context, purchase),
+                  onTap: (purchase) => openEditPurchase(context, purchase),
                 ),
             ],
           ),

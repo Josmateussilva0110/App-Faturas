@@ -15,7 +15,7 @@ import 'widgets/card_choice_chips.dart';
 import 'widgets/installment_picker.dart';
 
 /// The purchase name/amount/installments/card/date/person fields, shared by
-/// both the "Nova compra" screen and the "Editar compra" dialog so the two
+/// both the "Nova compra" and the "Editar compra" screens so the two
 /// forms can never drift apart.
 ///
 /// Owns all of its own input state; the parent only supplies initial values
@@ -33,7 +33,6 @@ class PurchaseFormFields extends StatefulWidget {
     this.initialInstallments = '',
     this.initialStartOffset = 0,
     this.initialCardId,
-    this.trailing,
   });
 
   final List<CardModel> cards;
@@ -47,10 +46,6 @@ class PurchaseFormFields extends StatefulWidget {
   final String initialInstallments;
   final int initialStartOffset;
   final String? initialCardId;
-
-  /// Extra content rendered below the submit button (the edit dialog's
-  /// delete / confirm-delete section).
-  final Widget? trailing;
 
   @override
   State<PurchaseFormFields> createState() => _PurchaseFormFieldsState();
@@ -207,10 +202,6 @@ class _PurchaseFormFieldsState extends State<PurchaseFormFields> {
             child: Text(widget.submitLabel),
           ),
         ),
-        if (widget.trailing != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          widget.trailing!,
-        ],
       ],
     );
   }

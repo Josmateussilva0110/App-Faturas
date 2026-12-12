@@ -212,6 +212,17 @@ void main() {
         await tester.pageBack();
         await tester.pumpAndSettle();
 
+        // Editar compra: a de nome longo, que é a que aperta os campos.
+        await _scrollToTop(tester);
+        // Sem `.first` na busca: numa lista preguiçosa o item ainda não existe
+        // antes de rolar, e o `.first` lançaria em vez de continuar rolando.
+        final purchase = find.text('Geladeira Frost Free Inverse 480 litros 0');
+        await tester.scrollUntilVisible(purchase, 200, scrollable: find.byType(Scrollable).first);
+        await tester.pumpAndSettle();
+        await _visit(tester, errors, 'Editar compra', () => tester.tap(purchase.first));
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+
         await _visit(tester, errors, 'Meses', () => tester.tap(find.byTooltip('Meses')));
         await _visit(tester, errors, 'Pessoas', () => tester.tap(find.byTooltip('Pessoas')));
         await _visit(tester, errors, 'Cartões', () => tester.tap(find.byTooltip('Cartões')));
